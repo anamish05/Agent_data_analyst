@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 import step2_tools
 from step2_tools import (
+    DescribeStatsInput,
     DetectAnomaliesInput,
     LinearForecastInput,
     RunQueryInput,
@@ -19,6 +20,18 @@ from step2_tools import (
 
 
 class TestToolSchemas:
+    def test_describe_stats_accepts_json_string(self):
+        data_json = '{"rows":[{"revenue":100}]}'
+        assert DescribeStatsInput(data_json=data_json).data_json == data_json
+
+    def test_describe_stats_rejects_non_string_input(self):
+        with pytest.raises(ValidationError):
+            DescribeStatsInput(data_json={"rows": [{"revenue": 100}]})
+
+    def test_describe_stats_requires_data_json(self):
+        with pytest.raises(ValidationError):
+            DescribeStatsInput()
+
     def test_query_rejects_unknown_table(self):
         with pytest.raises(ValidationError):
             RunQueryInput(table="customers", columns=["name"])
