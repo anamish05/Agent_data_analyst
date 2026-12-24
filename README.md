@@ -78,28 +78,25 @@ documents = [
 **Результати тестів pytest:**    
 КРОК 10. Тести  
 ============================================== test session starts ===============================================  
-platform win32 -- Python 3.13.5, pytest-9.1.1, pluggy-1.7.0 --   
-cachedir: .pytest_cache  
-rootdir: C   
-plugins: anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.2  
-collected 13 items                                                                                                  
 
-test_agents.py::TestToolSchemas::test_query_rejects_unknown_table PASSED                                    [  7%]
-test_agents.py::TestToolSchemas::test_anomaly_method_is_normalized PASSED                                   [ 15%]
-test_agents.py::TestToolSchemas::test_anomaly_method_must_be_supported PASSED                               [ 23%]
-test_agents.py::TestToolSchemas::test_forecast_horizon_is_bounded PASSED                                    [ 30%]
-test_agents.py::TestAnalyticsTools::test_run_query_aggregates_monthly_revenue PASSED                        [ 38%]
-test_agents.py::TestAnalyticsTools::test_run_query_rejects_unsupported_sql PASSED                           [ 46%]
-test_agents.py::TestAnalyticsTools::test_describe_stats_on_json_numbers PASSED                              [ 53%]
-test_agents.py::TestAnalyticsTools::test_describe_stats_extracts_revenue_from_rows PASSED                   [ 61%]
-test_agents.py::TestAnalyticsTools::test_iqr_detects_extreme_revenue PASSED                                 [ 69%]
-test_agents.py::TestAnalyticsTools::test_linear_forecast_continues_linear_trend PASSED                      [ 76%]
-test_agents.py::TestAnalyticsTools::test_delete_records_requires_filter_and_deletes_only_matching_rows PASSED [ 84%]
-test_agents.py::TestAnalyticsTools::test_delete_records_rejects_unsafe_filter_without_mutating_data PASSED  [ 92%]
-test_agents.py::TestReActLive::test_react_uses_sales_query_tool SKIPPED (Живий виклик LLM: запускати з ...) [100%]
+test_agents.py::TestToolSchemas::test_describe_stats_accepts_json_string PASSED                                                                                                               [  6%]
+test_agents.py::TestToolSchemas::test_describe_stats_rejects_non_string_input PASSED                                                                                                          [ 12%]
+test_agents.py::TestToolSchemas::test_describe_stats_requires_data_json PASSED                                                                                                                [ 18%]
+test_agents.py::TestToolSchemas::test_query_rejects_unknown_table PASSED                                                                                                                      [ 25%]
+test_agents.py::TestToolSchemas::test_anomaly_method_is_normalized PASSED                                                                                                                     [ 31%]
+test_agents.py::TestToolSchemas::test_anomaly_method_must_be_supported PASSED                                                                                                                 [ 37%]
+test_agents.py::TestToolSchemas::test_forecast_horizon_is_bounded PASSED                                                                                                                      [ 43%]
+test_agents.py::TestAnalyticsTools::test_run_query_aggregates_monthly_revenue PASSED                                                                                                          [ 50%]
+test_agents.py::TestAnalyticsTools::test_run_query_rejects_unsupported_sql PASSED                                                                                                             [ 56%]
+test_agents.py::TestAnalyticsTools::test_describe_stats_on_json_numbers PASSED                                                                                                                [ 62%]
+test_agents.py::TestAnalyticsTools::test_describe_stats_extracts_revenue_from_rows PASSED                                                                                                     [ 68%]
+test_agents.py::TestAnalyticsTools::test_iqr_detects_extreme_revenue PASSED                                                                                                                   [ 75%]
+test_agents.py::TestAnalyticsTools::test_linear_forecast_continues_linear_trend PASSED                                                                                                        [ 81%]
+test_agents.py::TestAnalyticsTools::test_delete_records_requires_filter_and_deletes_only_matching_rows PASSED                                                                                 [ 87%]
+test_agents.py::TestAnalyticsTools::test_delete_records_rejects_unsafe_filter_without_mutating_data PASSED                                                                                    [ 93%]
+test_agents.py::TestReActLive::test_react_uses_sales_query_tool SKIPPED (Живий виклик LLM: запускати з RUN_LIVE_TESTS=1)                                                                      [100%]
 
-========================================= 12 passed, 1 skipped in 0.29s ==========================================
-— крок 10: OK за 2.0с
+================================================================================== 15 passed, 1 skipped in 0.23s ===================================================================================
 
 ======================================================================
 ✅ Усі кроки пройшли.
